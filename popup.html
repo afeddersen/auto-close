@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="hd">
+      <div class="brand">
+        <span class="led" id="led" aria-hidden="true"></span>
+        <h1>auto<span class="dash">-</span>close</h1>
+      </div>
+      <button class="master" id="master" role="switch" aria-checked="true" title="Arm or disarm Auto-Close">
+        <span class="track"><span class="thumb"></span></span>
+        <span class="master-txt" id="masterTxt">On</span>
+      </button>
+    </header>
+
+    <div class="stats" id="stats">
+      <span class="stat-num" id="totalClosed">0</span><span class="stat-word"> closed</span>
+      <span class="sep">·</span>
+      <span class="stat-num" id="ruleCount">0</span><span class="stat-word"> rules</span>
+    </div>
+
+    <section class="capture" id="capture">
+      <div class="cap-label">Current tab</div>
+      <div class="cap-url mono" id="capUrl">Loading…</div>
+      <button class="btn btn-primary" id="addCurrent">+ Add this page</button>
+    </section>
+
+    <section class="editor" id="editor" hidden>
+      <div class="ed-head">
+        <span id="edTitle">New rule</span>
+        <button class="icon-btn" id="edClose" aria-label="Cancel">✕</button>
+      </div>
+
+      <label class="fld">
+        <span class="fld-label">URL pattern</span>
+        <input type="text" id="pattern" class="mono" spellcheck="false" autocomplete="off"
+               placeholder="https://cloud.google.com/sdk/auth_success">
+      </label>
+
+      <div class="fld">
+        <span class="fld-label">Match</span>
+        <div class="seg" id="seg" role="radiogroup" aria-label="Match type">
+          <button type="button" role="radio" data-mt="prefix">Starts with</button>
+          <button type="button" role="radio" data-mt="exact">Exact</button>
+          <button type="button" role="radio" data-mt="contains">Contains</button>
+          <button type="button" role="radio" data-mt="wildcard">Wildcard</button>
+        </div>
+        <p class="hint" id="mtHint"></p>
+      </div>
+
+      <label class="fld">
+        <span class="fld-label">Name <span class="opt">optional</span></span>
+        <input type="text" id="label" autocomplete="off" placeholder="GCP auth success">
+      </label>
+
+      <label class="row-check">
+        <input type="checkbox" id="caseSensitive">
+        <span class="track sm"><span class="thumb"></span></span>
+        <span>Case-sensitive</span>
+      </label>
+
+      <div class="preview" id="preview" hidden></div>
+
+      <div class="ed-actions">
+        <button class="btn btn-ghost" id="edCancel">Cancel</button>
+        <button class="btn btn-primary" id="edSave">Save rule</button>
+      </div>
+    </section>
+
+    <section class="rules">
+      <div class="sec-row">
+        <span class="sec-label">Rules</span>
+        <button class="link" id="addBlank">+ New rule</button>
+      </div>
+      <ul class="rule-list" id="ruleList"></ul>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-mark" aria-hidden="true">×</div>
+        <p class="empty-title">No rules yet</p>
+        <p class="empty-sub">Add the page above. Next time it opens, Auto-Close closes it for you.</p>
+      </div>
+    </section>
+
+    <footer class="ft">
+      <button class="link" id="backupBtn">Backup &amp; restore</button>
+      <label class="delay">
+        <span>Delay</span>
+        <select id="delay" title="How long to wait before closing a matched tab">
+          <option value="0">Instant</option>
+          <option value="500">0.5s</option>
+          <option value="1000">1s</option>
+          <option value="2000">2s</option>
+        </select>
+      </label>
+    </footer>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <script src="match.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto-Close · Backup &amp; restore</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: auto; }
+    .wrap { max-width: 620px; margin: 0 auto; padding: 40px 24px 64px; }
+    .o-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .o-hd h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+    .o-hd .dash { color: var(--accent); }
+    .o-sub { color: var(--text-mut); font-size: 13px; margin: 0 0 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--text-dim); margin: 0 0 14px; font-weight: 600;
+    }
+    .summary { display: flex; gap: 28px; }
+    .summary .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .summary .lbl { font-size: 12px; color: var(--text-mut); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .actions .btn { width: auto; padding: 10px 16px; }
+    .note { font-size: 12px; color: var(--text-mut); margin: 12px 0 0; line-height: 1.5; }
+    .ovw { list-style: none; margin: 0; padding: 0; }
+    .ovw li {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .ovw li:last-child { border-bottom: 0; }
+    .ovw .nm { font-size: 13px; font-weight: 600; }
+    .ovw .pt { font-family: var(--mono); font-size: 11px; color: var(--text-mut); word-break: break-all; }
+    .ovw .rt { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+    .ovw .rt b { color: var(--text-mut); }
+    .ovw .off { opacity: .5; }
+    .o-empty { color: var(--text-mut); font-size: 13px; }
+    .toast { position: fixed; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="o-hd">
+      <span class="led off" id="led" aria-hidden="true"></span>
+      <h1>auto<span class="dash">-</span>close</h1>
+    </div>
+    <p class="o-sub">Backup &amp; restore your rules. Rules already sync across Chrome browsers you're signed into — this is for keeping a file copy or moving them somewhere else.</p>
+
+    <div class="card">
+      <h2>Summary</h2>
+      <div class="summary">
+        <div><div class="big" id="ruleCount">0</div><div class="lbl">rules</div></div>
+        <div><div class="big" id="totalClosed">0</div><div class="lbl">tabs closed</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Backup &amp; restore</h2>
+      <div class="actions">
+        <button class="btn btn-primary" id="exportBtn">Export to file</button>
+        <button class="btn btn-ghost" id="importBtn">Import from file</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <p class="note">Import adds any rules not already present — it never overwrites or deletes what you have.</p>
+    </div>
+
+    <div class="card">
+      <h2>Your rules</h2>
+      <ul class="ovw" id="ovw"></ul>
+      <div class="o-empty" id="oEmpty" hidden>No rules yet. Open the toolbar popup to add one.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="match.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
